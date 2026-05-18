@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.vibe.controller.LoginController"
+           styleClass="auth-root">
+
+    <!-- Toast (success banner from register) -->
+    <Label fx:id="toastLabel" styleClass="toast-label" wrapText="true"
+           visible="false" managed="false"
+           StackPane.alignment="TOP_CENTER">
+        <StackPane.margin><Insets top="20" left="40" right="40"/></StackPane.margin>
+    </Label>
+
+    <!-- Login card -->
+    <VBox styleClass="auth-card" spacing="18" maxWidth="400"
+          StackPane.alignment="CENTER">
+        <padding><Insets top="44" right="48" bottom="44" left="48"/></padding>
+
+        <!-- Logo -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="VIBE" styleClass="vibe-logo"/>
+            <Label text="STUDIO DESKTOP" styleClass="auth-tagline"/>
+        </VBox>
+
+        <!-- Error label -->
+        <Label fx:id="errorLabel" styleClass="error-label"
+               wrapText="true" visible="false" managed="false"/>
+
+        <!-- Email or username -->
+        <VBox spacing="6">
+            <Label text="Email hoặc username" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="admin hoặc admin@vibe.com"
+                       onAction="#handleLogin"/>
+        </VBox>
+
+        <!-- Password with toggle -->
+        <VBox spacing="6">
+            <Label text="Mật khẩu" styleClass="field-label"/>
+            <StackPane styleClass="pwd-wrap">
+                <PasswordField fx:id="passwordField" maxWidth="Infinity"
+                               promptText="Mật khẩu" onAction="#handleLogin"/>
+                <TextField fx:id="passwordText" maxWidth="Infinity"
+                           promptText="Mật khẩu" onAction="#handleLogin"
+                           visible="false" managed="false"/>
+                <Button fx:id="btnTogglePwd" styleClass="toggle-eye" text="●"
+                        onAction="#togglePassword"
+                        StackPane.alignment="CENTER_RIGHT"/>
+            </StackPane>
+        </VBox>
+
+        <!-- Forgot password -->
+        <HBox alignment="CENTER_RIGHT">
+            <Label text="Quên mật khẩu?" styleClass="link-label small-link"
+                   onMouseClicked="#handleForgotPassword"/>
+        </HBox>
+
+        <!-- Sign In button -->
+        <Button text="Đăng Nhập" styleClass="btn-accent"
+                maxWidth="Infinity" onAction="#handleLogin"
+                defaultButton="true"/>
+
+        <!-- Register link -->
+        <HBox alignment="CENTER" spacing="6">
+            <Label text="Chưa có tài khoản?" styleClass="text-secondary"/>
+            <Label text="Đăng ký ngay" styleClass="link-label"
+                   onMouseClicked="#handleGoRegister"/>
+        </HBox>
+    </VBox>
+
+</StackPane>

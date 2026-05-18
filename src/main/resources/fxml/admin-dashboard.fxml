@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.vibe.controller.AdminDashboardController"
+            styleClass="dashboard-root"
+            prefWidth="1280" prefHeight="720">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="dashboard-topbar">
+            <Label text="Admin Dashboard" styleClass="dashboard-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="User App" styleClass="btn-outline" onAction="#openUserApp"/>
+            <Button text="Refresh" styleClass="btn-outline" onAction="#refresh"/>
+            <Button text="Logout" styleClass="btn-outline" onAction="#logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" styleClass="dashboard-content">
+            <HBox spacing="14">
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Users" styleClass="stat-label"/>
+                    <Label fx:id="usersLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Artists" styleClass="stat-label"/>
+                    <Label fx:id="artistsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Songs" styleClass="stat-label"/>
+                    <Label fx:id="songsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Plays" styleClass="stat-label"/>
+                    <Label fx:id="playsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Revenue" styleClass="stat-label"/>
+                    <Label fx:id="revenueLabel" text="USD 0.00" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <VBox spacing="12" styleClass="dashboard-panel" HBox.hgrow="ALWAYS">
+                    <Label text="Users &amp; Artists" styleClass="section-title"/>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS"/>
+                    <HBox spacing="10">
+                        <Button text="Approve Artist" styleClass="btn-outline" onAction="#approveArtist"/>
+                        <Button text="Lock / Unlock" styleClass="btn-outline" onAction="#toggleUserActive"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="dashboard-panel" HBox.hgrow="ALWAYS">
+                    <Label text="Songs Moderation" styleClass="section-title"/>
+                    <TableView fx:id="songsTable" VBox.vgrow="ALWAYS"/>
+                    <HBox spacing="10">
+                        <Button text="Hide Song" styleClass="btn-outline" onAction="#hideSong"/>
+                        <Button text="Soft Delete" styleClass="btn-outline" onAction="#deleteSong"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

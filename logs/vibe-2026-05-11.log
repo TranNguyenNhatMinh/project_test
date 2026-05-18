@@ -1,0 +1,28 @@
+2026-05-11 01:03:55.292 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h5m31s228ms).
+2026-05-11 01:59:35.200 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=55m39s911ms).
+2026-05-11 03:40:53.181 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h41m17s981ms).
+2026-05-11 05:21:06.442 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h40m13s256ms).
+2026-05-11 06:43:20.936 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h22m14s499ms).
+2026-05-11 07:56:54.112 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h13m33s176ms).
+2026-05-11 09:13:34.219 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h16m40s106ms).
+2026-05-11 10:39:59.124 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h26m24s905ms).
+2026-05-11 11:23:30.901 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=3m1s425ms).
+2026-05-11 11:54:17.399 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=17m16s295ms).
+2026-05-11 13:01:17.676 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h7m277ms).
+2026-05-11 13:38:23.795 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=37m6s118ms).
+2026-05-11 14:17:19.958 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=38m56s165ms).
+2026-05-11 14:39:45.554 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=22m25s596ms).
+2026-05-11 15:40:26.628 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=1h41s73ms).
+2026-05-11 15:55:13.788 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=14m47s160ms).
+2026-05-11 17:03:40.552 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=28m56s546ms).
+2026-05-11 17:57:50.299 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=52m36s318ms).
+2026-05-11 18:27:51.145 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=30m851ms).
+2026-05-11 18:53:09.615 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE started
+2026-05-11 18:53:16.346 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool 'VibePool' initialized — maxPool=10
+2026-05-11 18:53:16.591 [JavaFX Application Thread] WARN  com.vibe.service.AuthService - Login failed — wrong password: admin
+2026-05-11 18:53:25.043 [JavaFX Application Thread] DEBUG com.vibe.dao.UserDAO - updateLastLogin skipped userId=1 — Unknown column 'last_login_at' in 'field list'
+2026-05-11 18:53:25.044 [JavaFX Application Thread] INFO  com.vibe.service.AuthService - User 'admin' logged in (role=admin)
+2026-05-11 18:53:25.126 [JavaFX Application Thread] INFO  com.vibe.controller.LoginController - Navigated to /fxml/admin-dashboard.fxml
+2026-05-11 18:54:29.136 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool closed
+2026-05-11 18:54:29.137 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE stopped
+2026-05-11 18:55:34.283 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE started

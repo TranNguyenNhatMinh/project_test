@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.vibe.controller.MainController"
+            styleClass="app-shell"
+            prefWidth="1280" prefHeight="720">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="104" spacing="0">
+            <padding><Insets top="18" right="0" bottom="10" left="0"/></padding>
+
+            <VBox spacing="2" styleClass="brand-block">
+                <Label text="VIBE" styleClass="vibe-logo"/>
+                <Label text="STUDIO DESKTOP" styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Label text="BROWSE" styleClass="nav-section"/>
+            <Button fx:id="btnHome" text="Home" styleClass="sidebar-item" maxWidth="Infinity" onAction="#showHome"/>
+            <Button text="Genre" styleClass="sidebar-item" maxWidth="Infinity" onAction="#showLibrary"/>
+            <Button text="Top Charts" styleClass="sidebar-item" maxWidth="Infinity" onAction="#showHome"/>
+            <Button text="Podcast" styleClass="sidebar-item" maxWidth="Infinity" onAction="#showSearch"/>
+
+            <Label text="LIBRARY" styleClass="nav-section"/>
+            <Button text="Favourites" styleClass="sidebar-item" maxWidth="Infinity" onAction="#showLiked"/>
+            <Button text="Playlist" styleClass="sidebar-item" maxWidth="Infinity" onAction="#createPlaylist"/>
+            <Button text="Delete Playlist" styleClass="sidebar-item" maxWidth="Infinity" onAction="#deleteFirstPlaylist"/>
+
+            <Label fx:id="dashboardSectionLabel" text="ACCOUNT" styleClass="nav-section" visible="false" managed="false"/>
+            <Button fx:id="dashboardButton" text="Dashboard" styleClass="sidebar-item" maxWidth="Infinity"
+                    onAction="#openRoleDashboard" visible="false" managed="false"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <ListView fx:id="playlistSidebar" maxHeight="120" managed="false" visible="false"/>
+            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="user-pill">
+                <Label fx:id="userAvatarLabel" text=""/>
+                <VBox spacing="1">
+                    <Label fx:id="userDisplayName" text="User" styleClass="user-name"/>
+                    <Label fx:id="userRoleLabel" text="Free" styleClass="user-role"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="⏏" styleClass="btn-icon" onAction="#handleLogout"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="main-stage">
+            <StackPane styleClass="hero">
+                <VBox alignment="TOP_CENTER" pickOnBounds="false">
+                    <TextField fx:id="searchField"
+                               promptText="Search for tracks, artists..."
+                               prefWidth="372"
+                               maxWidth="372"
+                               onAction="#handleSearch"
+                               styleClass="top-search"/>
+                </VBox>
+
+                <VBox alignment="CENTER_LEFT" spacing="18" styleClass="hero-copy">
+                    <Label fx:id="greetingLabel" text="WHAT'S NEW?" styleClass="hero-title"/>
+                    <Label text="Experience the latest sonic landscape curated just for you. From underground beats to chart-topping anthems, dive into the pulse of the contemporary music scene."
+                           styleClass="hero-description"
+                           wrapText="true"
+                           maxWidth="520"/>
+                    <Button text="▶  START LISTENING" styleClass="hero-button" onAction="#playFirstSong"/>
+                </VBox>
+            </StackPane>
+
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="home-scroll">
+                <VBox spacing="34" styleClass="home-content">
+                    <VBox spacing="14" maxWidth="980">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Top Albums" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="‹" styleClass="round-control"/>
+                            <Button text="›" styleClass="round-control"/>
+                        </HBox>
+                        <HBox fx:id="albumsRow" spacing="18"/>
+                    </VBox>
+
+                    <HBox spacing="58" maxWidth="980">
+                        <VBox spacing="14" HBox.hgrow="ALWAYS">
+                            <Label text="Latest Albums" styleClass="section-title"/>
+                            <VBox fx:id="latestAlbumsList" spacing="12"/>
+                        </VBox>
+                        <VBox spacing="14" HBox.hgrow="ALWAYS">
+                            <Label text="Latest Singles" styleClass="section-title"/>
+                            <VBox fx:id="latestSinglesList" spacing="12"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="player-bar" alignment="CENTER" spacing="24">
+            <HBox spacing="10" alignment="CENTER_LEFT" prefWidth="260">
+                <StackPane fx:id="nowPlayingCover" styleClass="mini-cover">
+                    <Label text=""/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label fx:id="nowPlayingTitle" text="Death Grips is Online" styleClass="now-title"/>
+                    <Label fx:id="nowPlayingArtist" text="DEATH GRIPS" styleClass="now-artist"/>
+                </VBox>
+                <Button fx:id="btnLike" text="♡" styleClass="btn-icon" onAction="#handleLikeCurrent"/>
+            </HBox>
+
+            <VBox spacing="8" alignment="CENTER" HBox.hgrow="ALWAYS">
+                <HBox spacing="18" alignment="CENTER">
+                    <Button fx:id="btnShuffle" text="⤨" styleClass="btn-icon" onAction="#handleShuffle"/>
+                    <Button fx:id="btnPrev" text="⏮" styleClass="btn-icon" onAction="#handlePrev"/>
+                    <Button fx:id="btnPlayPause" text="▶" styleClass="play-control" onAction="#handlePlayPause"/>
+                    <Button fx:id="btnNext" text="⏭" styleClass="btn-icon" onAction="#handleNext"/>
+                    <Button fx:id="btnRepeat" text="↻" styleClass="btn-icon" onAction="#handleRepeat"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER">
+                    <Label fx:id="currentTimeLabel" text="1:42" styleClass="time-label"/>
+                    <Slider fx:id="progressSlider" max="1.0" prefWidth="520"/>
+                    <Label fx:id="totalTimeLabel" text="3:15" styleClass="time-label"/>
+                </HBox>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT" prefWidth="260">
+                <Label text="≡" styleClass="footer-icon"/>
+                <Label text="▣" styleClass="footer-icon"/>
+                <Label text="🔊" styleClass="footer-icon"/>
+                <Slider fx:id="volumeSlider" prefWidth="92" max="1.0" value="0.8"/>
+            </HBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>

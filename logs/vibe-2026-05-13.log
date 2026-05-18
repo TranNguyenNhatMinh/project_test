@@ -1,0 +1,15 @@
+2026-05-13 18:50:36.716 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE started
+2026-05-13 18:50:49.606 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool 'VibePool' initialized — maxPool=10
+2026-05-13 18:50:49.865 [JavaFX Application Thread] DEBUG com.vibe.dao.UserDAO - updateLastLogin skipped userId=1 — Unknown column 'last_login_at' in 'field list'
+2026-05-13 18:50:49.865 [JavaFX Application Thread] INFO  com.vibe.service.AuthService - User 'admin' logged in (role=admin)
+2026-05-13 18:50:49.926 [JavaFX Application Thread] INFO  com.vibe.controller.LoginController - Navigated to /fxml/admin-dashboard.fxml
+2026-05-13 18:51:54.569 [JavaFX Application Thread] INFO  com.vibe.service.AuthService - User 'admin' logged out
+2026-05-13 18:59:57.010 [JavaFX Application Thread] DEBUG com.vibe.dao.UserDAO - updateLastLogin skipped userId=1 — Unknown column 'last_login_at' in 'field list'
+2026-05-13 18:59:57.011 [JavaFX Application Thread] INFO  com.vibe.service.AuthService - User 'admin' logged in (role=admin)
+2026-05-13 18:59:57.035 [JavaFX Application Thread] INFO  com.vibe.controller.LoginController - Navigated to /fxml/admin-dashboard.fxml
+2026-05-13 20:26:23.485 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=4m32s865ms).
+2026-05-13 20:51:47.122 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=25m23s642ms).
+2026-05-13 21:40:33.215 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=48m46s92ms).
+2026-05-13 22:12:15.877 [VibePool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - VibePool - Thread starvation or clock leap detected (housekeeper delta=31m42s663ms).
+2026-05-13 22:12:23.256 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool closed
+2026-05-13 22:12:23.256 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE stopped

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.vibe.controller.ArtistDashboardController"
+            styleClass="dashboard-root"
+            prefWidth="1280" prefHeight="720">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="dashboard-topbar">
+            <Label fx:id="titleLabel" text="Artist Dashboard" styleClass="dashboard-title"/>
+            <Label fx:id="statusLabel" text="Pending" styleClass="dashboard-status"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="User App" styleClass="btn-outline" onAction="#openUserApp"/>
+            <Button text="Refresh" styleClass="btn-outline" onAction="#refresh"/>
+            <Button text="Logout" styleClass="btn-outline" onAction="#logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" styleClass="dashboard-content">
+            <HBox spacing="14">
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Songs" styleClass="stat-label"/>
+                    <Label fx:id="songsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Albums" styleClass="stat-label"/>
+                    <Label fx:id="albumsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Total Plays" styleClass="stat-label"/>
+                    <Label fx:id="playsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Revenue" styleClass="stat-label"/>
+                    <Label fx:id="revenueLabel" text="USD 0.00" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <VBox spacing="12" styleClass="dashboard-panel" HBox.hgrow="ALWAYS">
+                    <Label text="My Songs" styleClass="section-title"/>
+                    <TableView fx:id="songsTable" VBox.vgrow="ALWAYS"/>
+                    <HBox spacing="10">
+                        <Button text="Delete Selected" styleClass="btn-outline" onAction="#deleteSelectedSong"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="dashboard-panel" prefWidth="360">
+                    <Label text="Upload Song" styleClass="section-title"/>
+                    <TextField fx:id="songTitleField" promptText="Song title"/>
+                    <TextField fx:id="durationField" promptText="Duration seconds, e.g. 210"/>
+                    <TextField fx:id="fileUrlField" promptText="/audio/sample.wav or file path"/>
+                    <TextField fx:id="coverUrlField" promptText="Cover URL optional"/>
+                    <TextField fx:id="albumTitleField" promptText="Album title optional"/>
+                    <Button text="Publish Song" styleClass="btn-accent" maxWidth="Infinity" onAction="#uploadSong"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

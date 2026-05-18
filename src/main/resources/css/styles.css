@@ -1,0 +1,651 @@
+/* ============================================================
+   VIBE — Global Dark Theme
+   Accent: #1DB954 (Spotify green)
+   ============================================================ */
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+.root {
+    -vibe-bg:               #121212;
+    -vibe-surface:          #282828;
+    -vibe-surface-elevated: #3E3E3E;
+    -vibe-surface-hover:    #404040;
+    -vibe-accent:           #1DB954;
+    -vibe-accent-hover:     #1ED760;
+    -vibe-accent-dark:      #158a3e;
+    -vibe-text-primary:     #FFFFFF;
+    -vibe-text-secondary:   #B3B3B3;
+    -vibe-text-muted:       #535353;
+    -vibe-border:           #3E3E3E;
+    -vibe-error:            #F15E6C;
+
+    -fx-font-family:        "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size:          14px;
+    -fx-background-color:   -vibe-bg;
+    -fx-text-fill:          -vibe-text-primary;
+}
+
+/* ── Scene / Pane backgrounds ──────────────────────────────── */
+.scene-bg, AnchorPane, BorderPane, StackPane, VBox, HBox, GridPane, ScrollPane {
+    -fx-background-color: transparent;
+}
+
+.surface {
+    -fx-background-color: -vibe-surface;
+    -fx-background-radius: 8;
+}
+
+.surface-elevated {
+    -fx-background-color: -vibe-surface-elevated;
+    -fx-background-radius: 8;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.text-primary    { -fx-text-fill: -vibe-text-primary; }
+.text-secondary  { -fx-text-fill: -vibe-text-secondary; }
+.text-muted      { -fx-text-fill: -vibe-text-muted; }
+.text-accent     { -fx-text-fill: -vibe-accent; }
+
+.title-large  { -fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: -vibe-text-primary; }
+.title-medium { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -vibe-text-primary; }
+.title-small  { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -vibe-text-primary; }
+.subtitle     { -fx-font-size: 13px; -fx-text-fill: -vibe-text-secondary; }
+
+Label {
+    -fx-text-fill: -vibe-text-primary;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.button {
+    -fx-background-color: -vibe-surface-elevated;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-background-radius: 50;
+    -fx-padding:          8 20 8 20;
+    -fx-cursor:           hand;
+    -fx-font-weight:      bold;
+    -fx-font-size:        13px;
+    -fx-border-width:     0;
+}
+.button:hover   { -fx-background-color: -vibe-surface-hover; }
+.button:focused { -fx-background-color: -vibe-surface-hover; -fx-border-color: transparent; }
+
+.btn-accent {
+    -fx-background-color: -vibe-accent;
+    -fx-text-fill:        #000000;
+    -fx-font-weight:      bold;
+    -fx-background-radius: 50;
+    -fx-padding:          12 32 12 32;
+    -fx-cursor:           hand;
+}
+.btn-accent:hover { -fx-background-color: -vibe-accent-hover; }
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-border-color:     -vibe-border;
+    -fx-border-radius:    50;
+    -fx-border-width:     1;
+    -fx-padding:          10 24 10 24;
+    -fx-cursor:           hand;
+}
+.btn-outline:hover {
+    -fx-border-color: -vibe-text-primary;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-icon {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-secondary;
+    -fx-padding:          6;
+    -fx-cursor:           hand;
+    -fx-background-radius: 50;
+}
+.btn-icon:hover { -fx-text-fill: -vibe-text-primary; -fx-background-color: rgba(255,255,255,0.1); }
+
+/* ── TextField / PasswordField ──────────────────────────────── */
+.text-field, .password-field {
+    -fx-background-color: -vibe-surface-elevated;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-prompt-text-fill: -vibe-text-muted;
+    -fx-background-radius: 4;
+    -fx-padding:          10 14 10 14;
+    -fx-border-color:     transparent;
+    -fx-border-width:     1;
+    -fx-font-size:        14px;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -vibe-accent;
+    -fx-border-radius: 4;
+}
+
+/* ── ListView ────────────────────────────────────────────────── */
+.list-view {
+    -fx-background-color: transparent;
+    -fx-border-color:     transparent;
+    -fx-padding:          0;
+}
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-padding:          8 12 8 12;
+}
+.list-view .list-cell:hover {
+    -fx-background-color: rgba(255,255,255,0.07);
+    -fx-background-radius: 4;
+}
+.list-view .list-cell:selected {
+    -fx-background-color: rgba(255,255,255,0.12);
+    -fx-background-radius: 4;
+}
+
+/* ── TableView ───────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color:     transparent;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-secondary;
+    -fx-font-size:        12px;
+    -fx-border-color:     transparent transparent -vibe-border transparent;
+    -fx-border-width:     0 0 1 0;
+}
+.table-view .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .table-row-cell:hover {
+    -fx-background-color: rgba(255,255,255,0.07);
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: rgba(255,255,255,0.12);
+}
+.table-view .table-cell {
+    -fx-text-fill: -vibe-text-primary;
+    -fx-padding:   10 12 10 12;
+}
+
+/* ── Slider (progress / volume) ────────────────────────────── */
+.slider .track {
+    -fx-background-color: -vibe-surface-elevated;
+    -fx-pref-height:      4px;
+    -fx-background-radius: 4;
+}
+.slider .thumb {
+    -fx-background-color: -vibe-text-primary;
+    -fx-background-radius: 50;
+    -fx-pref-width:  12px;
+    -fx-pref-height: 12px;
+}
+.slider:focused .thumb  { -fx-effect: none; }
+.slider .filled-track   {
+    -fx-background-color: -vibe-accent;
+    -fx-background-radius: 4;
+}
+
+/* ── ScrollBar ───────────────────────────────────────────────── */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+.scroll-bar .thumb {
+    -fx-background-color: -vibe-surface-elevated;
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: -vibe-text-muted;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ── Separator ───────────────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: -vibe-border;
+    -fx-border-width: 0.5px;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+.tooltip {
+    -fx-background-color: #1A1A1A;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-background-radius: 4;
+    -fx-padding:          6 10 6 10;
+    -fx-font-size:        12px;
+}
+
+/* ── ContextMenu ─────────────────────────────────────────────── */
+.context-menu {
+    -fx-background-color: #282828;
+    -fx-border-color:     -vibe-border;
+    -fx-border-width:     1;
+    -fx-background-radius: 8;
+    -fx-padding:          4;
+}
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-primary;
+    -fx-padding:          8 16 8 16;
+}
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 4;
+}
+
+/* ── Card component ──────────────────────────────────────────── */
+.card {
+    -fx-background-color: -vibe-surface;
+    -fx-background-radius: 8;
+    -fx-padding:          16;
+    -fx-cursor:           hand;
+}
+.card:hover {
+    -fx-background-color: -vibe-surface-elevated;
+}
+
+/* ── Player bar (bottom) ─────────────────────────────────────── */
+.player-bar {
+    -fx-background-color: #181818;
+    -fx-border-color:     -vibe-border transparent transparent transparent;
+    -fx-border-width:     1 0 0 0;
+    -fx-padding:          8 16 8 16;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: #000000;
+    -fx-pref-width: 240px;
+    -fx-padding:    8 0 0 0;
+}
+.sidebar-item {
+    -fx-background-color: transparent;
+    -fx-text-fill:        -vibe-text-secondary;
+    -fx-font-weight:      bold;
+    -fx-padding:          10 16 10 16;
+    -fx-cursor:           hand;
+    -fx-alignment:        CENTER_LEFT;
+    -fx-background-radius: 4;
+}
+.sidebar-item:hover  { -fx-text-fill: -vibe-text-primary; }
+.sidebar-item.active { -fx-text-fill: -vibe-text-primary; }
+
+/* ── Login page ──────────────────────────────────────────────── */
+.login-container {
+    -fx-background-color: #121212;
+    -fx-alignment:        center;
+}
+.login-box {
+    -fx-background-color: -vibe-surface;
+    -fx-background-radius: 12;
+    -fx-padding:          40 48 40 48;
+    -fx-max-width:        400px;
+    -fx-effect:           dropshadow(gaussian, rgba(0,0,0,0.5), 20, 0, 0, 4);
+}
+.vibe-logo {
+    -fx-font-size:   42px;
+    -fx-font-weight: bold;
+    -fx-text-fill:   -vibe-accent;
+    -fx-font-family: "Segoe UI Black", "Arial Black", sans-serif;
+}
+.login-tagline {
+    -fx-font-size:   14px;
+    -fx-text-fill:   -vibe-text-secondary;
+}
+.error-label {
+    -fx-text-fill:  -vibe-error;
+    -fx-font-size:  12px;
+    -fx-wrap-text:  true;
+}
+.link-label {
+    -fx-text-fill:  -vibe-accent;
+    -fx-cursor:     hand;
+    -fx-font-size:  13px;
+}
+.link-label:hover { -fx-underline: true; }
+
+/* ============================================================
+   VIBE Home redesign
+   ============================================================ */
+.app-shell {
+    -fx-background-color: #101010;
+}
+
+.main-stage {
+    -fx-background-color: #101010;
+}
+
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #1f1f1f, #171717);
+    -fx-border-color: transparent rgba(255,255,255,0.06) transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-block {
+    -fx-padding: 0 12 22 14;
+}
+
+.brand-block .vibe-logo {
+    -fx-font-size: 26px;
+}
+
+.brand-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.62);
+    -fx-font-size: 7px;
+    -fx-font-weight: bold;
+}
+
+.nav-section {
+    -fx-text-fill: rgba(255,255,255,0.42);
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 12 8 14;
+}
+
+.sidebar-item {
+    -fx-background-radius: 0;
+    -fx-padding: 9 10 9 22;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.72);
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.sidebar-item:hover {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar-item:focused,
+.sidebar-item.active {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: #4cff7b;
+}
+
+.user-pill {
+    -fx-padding: 10 10 8 10;
+    -fx-background-color: rgba(255,255,255,0.03);
+}
+
+.user-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.user-role {
+    -fx-text-fill: rgba(255,255,255,0.52);
+    -fx-font-size: 9px;
+}
+
+.hero {
+    -fx-min-height: 230px;
+    -fx-pref-height: 230px;
+    -fx-background-color:
+        linear-gradient(to bottom, rgba(0,0,0,0.12), rgba(0,0,0,0.86)),
+        radial-gradient(center 63% 58%, radius 64%, rgba(255,133,24,0.88), rgba(20,8,2,0.2) 50%, rgba(0,0,0,0.92) 88%),
+        linear-gradient(to right, #06120f 0%, #15100d 38%, #090909 100%);
+}
+
+.hero:disabled {
+    -fx-opacity: 1;
+}
+
+.hero-copy {
+    -fx-padding: 30 0 28 34;
+}
+
+.hero-title {
+    -fx-font-size: 40px;
+    -fx-font-weight: 300;
+    -fx-text-fill: rgba(255,255,255,0.94);
+}
+
+.hero-description {
+    -fx-font-size: 11px;
+    -fx-line-spacing: 2px;
+    -fx-text-fill: rgba(255,255,255,0.72);
+}
+
+.hero-button {
+    -fx-background-color: #47ee73;
+    -fx-text-fill: #07120b;
+    -fx-background-radius: 999;
+    -fx-padding: 11 25 11 25;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.hero-button:hover {
+    -fx-background-color: #66ff8c;
+}
+
+.top-search {
+    -fx-background-color: rgba(60,60,60,0.58);
+    -fx-text-fill: #f3f3f3;
+    -fx-prompt-text-fill: rgba(255,255,255,0.45);
+    -fx-background-radius: 999;
+    -fx-border-width: 0;
+    -fx-padding: 8 22 8 22;
+    -fx-font-size: 10px;
+    -fx-translate-y: 12;
+}
+
+.home-scroll,
+.home-scroll > .viewport {
+    -fx-background-color: #101010;
+}
+
+.home-content {
+    -fx-padding: 24 48 120 264;
+    -fx-background-color: #101010;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.84);
+}
+
+.round-control {
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-pref-width: 26px;
+    -fx-pref-height: 26px;
+    -fx-padding: 0;
+    -fx-background-radius: 999;
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: rgba(255,255,255,0.82);
+}
+
+.album-card {
+    -fx-spacing: 7;
+    -fx-cursor: hand;
+}
+
+.album-cover,
+.song-thumb,
+.mini-cover {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-width: 1;
+}
+
+.album-cover {
+    -fx-min-width: 120px;
+    -fx-min-height: 120px;
+    -fx-pref-width: 120px;
+    -fx-pref-height: 120px;
+}
+
+.cover-0 { -fx-background-color: radial-gradient(center 50% 48%, radius 72%, #39eb74, #113f24 52%, #070807 100%); }
+.cover-1 { -fx-background-color: linear-gradient(to bottom, #f2aa91, #2b2747 52%, #08070e); }
+.cover-2 { -fx-background-color: radial-gradient(center 50% 46%, radius 70%, #67fff3, #063e49 42%, #080811 100%); }
+.cover-3 { -fx-background-color: radial-gradient(center 50% 50%, radius 58%, #c4c4c4, #1c201f 48%, #060606 100%); }
+.cover-4 { -fx-background-color: radial-gradient(center 50% 50%, radius 72%, #73ff8d, #26342a 44%, #060806 100%); }
+.cover-5 { -fx-background-color: linear-gradient(to bottom right, #2cff8d, #171c2f 44%, #050506); }
+
+.album-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.album-artist,
+.song-artist {
+    -fx-text-fill: rgba(255,255,255,0.62);
+    -fx-font-size: 9px;
+}
+
+.track-row {
+    -fx-padding: 3 0 3 0;
+    -fx-cursor: hand;
+}
+
+.track-row:hover {
+    -fx-background-color: rgba(255,255,255,0.04);
+    -fx-background-radius: 6;
+}
+
+.track-index,
+.time-label {
+    -fx-text-fill: rgba(255,255,255,0.58);
+    -fx-font-size: 9px;
+}
+
+.song-thumb {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-width: 32px;
+    -fx-pref-height: 32px;
+}
+
+.song-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.track-action {
+    -fx-background-color: transparent;
+    -fx-padding: 2 5 2 5;
+    -fx-text-fill: rgba(255,255,255,0.75);
+    -fx-font-size: 12px;
+}
+
+.player-bar {
+    -fx-min-height: 66px;
+    -fx-pref-height: 66px;
+    -fx-background-color: #1b1b1b;
+    -fx-border-color: rgba(255,255,255,0.08) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 16 8 16;
+}
+
+.mini-cover {
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-pref-width: 38px;
+    -fx-pref-height: 38px;
+    -fx-background-color: linear-gradient(to bottom right, #36ff8c, #0b1813 60%, #050505);
+}
+
+.now-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.now-artist {
+    -fx-text-fill: #48ee74;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.play-control {
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-pref-width: 32px;
+    -fx-pref-height: 32px;
+    -fx-padding: 0;
+    -fx-background-radius: 999;
+    -fx-background-color: #4cff7b;
+    -fx-text-fill: #07120b;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.footer-icon {
+    -fx-text-fill: rgba(255,255,255,0.72);
+    -fx-font-size: 11px;
+}
+
+/* ── Role dashboards ───────────────────────────────────────── */
+.dashboard-root {
+    -fx-background-color: #101010;
+}
+
+.dashboard-topbar {
+    -fx-background-color: #181818;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.08) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 24 16 24;
+}
+
+.dashboard-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.dashboard-status {
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 999;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-approved {
+    -fx-background-color: rgba(76,255,123,0.14);
+    -fx-text-fill: #4cff7b;
+}
+
+.status-pending {
+    -fx-background-color: rgba(255,190,90,0.14);
+    -fx-text-fill: #ffbe5a;
+}
+
+.dashboard-content {
+    -fx-padding: 24;
+    -fx-background-color: #101010;
+}
+
+.stat-card,
+.dashboard-panel {
+    -fx-background-color: #1b1b1b;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.06);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 16;
+}
+
+.stat-label {
+    -fx-text-fill: rgba(255,255,255,0.56);
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}

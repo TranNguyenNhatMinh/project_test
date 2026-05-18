@@ -1,0 +1,5 @@
+2026-05-18 18:33:10.633 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE started
+2026-05-18 18:33:15.744 [JavaFX Application Thread] INFO  com.vibe.controller.LoginController - Navigated to register screen
+2026-05-18 18:50:12.793 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool 'VibePool' initialized — maxPool=10
+2026-05-18 18:50:12.798 [JavaFX Application Thread] INFO  com.vibe.config.DatabaseConfig - HikariCP pool closed
+2026-05-18 18:50:12.798 [JavaFX Application Thread] INFO  com.vibe.Main - VIBE stopped
